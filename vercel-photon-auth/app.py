@@ -257,18 +257,18 @@ def photon_authenticate():
     if PHOTON_SECRET:
         supplied = get_param(body, "secret") or ""
         if not hmac.compare_digest(str(supplied), PHOTON_SECRET):
-            return photon_fail("Forbidden")
+            return photon_fail("no more pcvr for u bitch")
 
     username = get_param(body, "username")
     token = get_param(body, "token")
     if not username or not token:
-        return photon_fail("Missing username or token")
+        return photon_fail("no more pcvr for u bitch")
 
     platform = get_param(body, "platform")
     os_name = get_param(body, "os")
     if platform or os_name or REQUIRE_ANDROID:
         if str(platform).lower() != "android" or str(os_name).lower() != "android":
-            return photon_fail("no more pcvr for u")
+            return photon_fail("no more pcvr for u bitch")
 
     playfab, playfab_error = validate_playfab(username, token)
     if not playfab:
